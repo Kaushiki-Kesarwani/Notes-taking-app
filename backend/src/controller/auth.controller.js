@@ -41,7 +41,7 @@ export const signup = async (req,res)=>{
      if(existingUser){
         return res.status(409).json({
             success:false,
-            message:"user already exist"
+            message:"user already exists"
         });
      }
 
