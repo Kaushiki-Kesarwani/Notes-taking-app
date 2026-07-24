@@ -1,55 +1,73 @@
-import React from 'react'
-import{useState} from 'react'
-import{Link,useNavigate} from 'react-router'
-import toast from 'react-hot-toast'
-import api from '../lib/axios'
-import { useContext } from 'react'
-import { AuthContext } from '../context/AuthContext'
+import React from "react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import toast from "react-hot-toast";
+import api from "../lib/axios";
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
+import {
+  validateName,
+  validatePassword,
+  validateEmail,
+} from "../utils/validation";
 
 const SignupPage = () => {
-  const{signup} = useContext(AuthContext);
-    const[name,setName] = useState("");
-    const[email,setEmail] = useState("");
-    const[password,setPassword] = useState("");
-    const[loading,setLoading] = useState(false);
+  const { signup } = useContext(AuthContext);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-    const handleSubmit= async (e)=>{
-        e.preventDefault();
+    const nameError = validateName(name);
 
-        if(!name.trim() || !email.trim() || !password.trim()){
-            toast.error("All fields are required.");
-            return;
-        }
-
-        setLoading(true);
-
-        try{
-            await signup(name,email,password);
-
-            toast.success("Account created successfully.");
-            navigate("/login");
-
-        }catch(err){
-            if(err.response?.status === 409){
-                toast.error("Email already exists.");
-            }else{
-                toast.error("signup failed.");
-            }
-
-        }finally{
-                setLoading(false);
-        }
+    if (nameError) {
+      toast.error(nameError);
+      return;
     }
 
+    const emailError = validateEmail(email);
+
+    if (emailError) {
+      toast.error(emailError);
+      return;
+    }
+
+    const passwordError = validatePassword(password);
+
+    if (passwordError) {
+      toast.error(passwordError);
+      return;
+    }
+
+    // if (!name.trim() || !email.trim() || !password.trim()) {
+    //   toast.error("All fields are required.");
+    //   return;
+    // }
+
+    setLoading(true);
+
+    try {
+      await signup(name, email, password);
+
+      toast.success("Account created successfully.");
+      navigate("/login");
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Signup failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-   <div className="min-h-screen bg-base-200 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-base-200 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="bg-base-100 border border-base-300 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.18)]">
           <div className="card-body p-8">
-
             <h1 className="text-4xl font-bold text-center bg-gradient-to-r from-primary to-info bg-clip-text text-transparent">
               ThinkBoard
             </h1>
@@ -63,13 +81,10 @@ const SignupPage = () => {
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-
               {/* Name */}
               <div>
                 <label className="label">
-                  <span className="label-text font-medium">
-                    Name
-                  </span>
+                  <span className="label-text font-medium">Name</span>
                 </label>
 
                 <input
@@ -84,9 +99,7 @@ const SignupPage = () => {
               {/* Email */}
               <div>
                 <label className="label">
-                  <span className="label-text font-medium">
-                    Email
-                  </span>
+                  <span className="label-text font-medium">Email</span>
                 </label>
 
                 <input
@@ -101,9 +114,7 @@ const SignupPage = () => {
               {/* Password */}
               <div>
                 <label className="label">
-                  <span className="label-text font-medium">
-                    Password
-                  </span>
+                  <span className="label-text font-medium">Password</span>
                 </label>
 
                 <input
@@ -130,7 +141,6 @@ const SignupPage = () => {
                   "Create Account"
                 )}
               </button>
-
             </form>
 
             <p className="text-center mt-6 text-base-content/70">
@@ -142,12 +152,11 @@ const SignupPage = () => {
                 Login
               </Link>
             </p>
-
           </div>
         </div>
       </div>
     </div>
   );
-}
+};
 
-export default SignupPage
+export default SignupPage;

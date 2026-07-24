@@ -29,7 +29,7 @@ if(!email.trim()){
 
 }
 
-export const validPassword = (password) =>{
+export const validatePassword = (password) =>{
     if(!password){
     return "Password is required";
 }
