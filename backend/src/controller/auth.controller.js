@@ -1,19 +1,39 @@
 import User from "../model/user.js";
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { validateName,validateEmail,validatePassword} from "../utils/validation.js";
 
 
 export const signup = async (req,res)=>{
     try{
     const{name,email,password} = req.body;
 
-    //validation
-    if(!name || !email || !password){
+    //name validation
+    const nameError = validateName(name);
+
+    if(nameError){
         return res.status(400).json({
-            success:false,
-            message:"All field are required"
-        });
+        message:nameError
+    });
     }
+
+    //password validation
+     const passwordError = validatePassword(password);
+
+    if(passwordError){
+        return res.status(400).json({
+        message:passwordError
+    });
+    }
+
+    // //validation
+    // if(!name || !email || !password){
+    //     return res.status(400).json({
+    //         success:false,
+    //         message:"All field are required"
+    //     });
+    // }
+
 
     //if user already exist
      const existingUser = await User.findOne({email});
@@ -54,6 +74,15 @@ export const signup = async (req,res)=>{
 export const login = async (req,res)=>{
     try{
  const{email,password}  = req.body;
+
+   //email validation
+     const emailError = validateEmail(email);
+
+    if(emailError){
+        return res.status(400).json({
+        message:emailError
+    });
+    }
 
     if(!email || !password){
         return res.status(400).json({
