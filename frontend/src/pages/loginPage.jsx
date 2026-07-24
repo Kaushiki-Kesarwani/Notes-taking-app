@@ -1,10 +1,10 @@
+import React from "react";
 import { useState, useContext } from "react";
 import toast from "react-hot-toast";
 import { ArrowLeftIcon } from "lucide-react";
 import { AuthContext } from "../context/AuthContext";
 import { Link, useNavigate } from "react-router";
-
-import React from "react";
+import { validateEmail } from "../utils/validation";
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
@@ -18,8 +18,16 @@ const LoginPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!email.trim || !password.trim) {
+    const emailError = validateEmail(email);
+
+    if (emailError) {
+      toast.error(emailError);
+      return;
+    }
+
+    if (!password.trim()) {
       toast.error("All fields are required");
+      return;
     }
 
     setLoading(true);
@@ -29,11 +37,7 @@ const LoginPage = () => {
       toast.success("login successful");
       navigate("/");
     } catch (err) {
-      if (err.response?.status === 401) {
-        toast.error("Invalid email or password");
-      } else {
-        toast.error("Login failed");
-      }
+      toast.error(err.response?.data?.message || "Login failed");
     } finally {
       setLoading(false);
     }
