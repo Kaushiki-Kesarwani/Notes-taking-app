@@ -28,19 +28,19 @@ Built with React, Node.js, Express, MongoDB Atlas, JWT Authentication, and Upsta
 
 ### Login Page
 
-![Login Page](./screenshots/login.png)
+![Login Page](./screenShots/login.png)
 
 ---
 
 ### Signup Page
 
-![Signup Page](./screenshots/signup.png)
+![Signup Page](./screenShots/signup.png)
 
 ---
 
 ### Dashboard
 
-![Dashboard](./screenshots/dashboard.png)
+![Dashboard](./screenShots/dashboard.png)
 
 ---
 
