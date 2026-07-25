@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5002/api",
+  baseURL: "https://thinkboard-backend-jiup.onrender.com/api",
   withCredentials: true, //withCredentials: true tells Axios to include cookies with requests.
 });
 
