@@ -9,17 +9,17 @@
 
 # 📝 ThinkBoard
 
-A modern full-stack MERN Notes Application that allows users to securely create, update, organize, and manage their personal notes from anywhere.
+A production-ready full-stack MERN Notes Application that enables users to securely create, organize, update, and manage personal notes. The application features JWT-based authentication, HTTP-only cookie sessions, RESTful APIs, and Redis-powered rate limiting for enhanced security.
 
-Built with React, Node.js, Express, MongoDB Atlas, JWT Authentication, and Upstash Redis Rate Limiting.
-
+Built with React, Node.js, Express.js, MongoDB Atlas, Tailwind CSS, and Upstash Redis.
 ---
 
 ## 🚀 Live Demo
 
-🌐 **Frontend:** https://notes-taking-app-sdfw.vercel.app
 
-⚙️ **Backend API:** https://thinkboard-backend-jiup.onrender.com
+🌐 Frontend: https://notes-taking-app-sdfw.vercel.app
+
+🔗 Backend API: https://thinkboard-backend-jiup.onrender.com
 
 ---
 
@@ -78,7 +78,7 @@ Built with React, Node.js, Express, MongoDB Atlas, JWT Authentication, and Upsta
 
 ---
 
-### 🎨 UI
+### 🎨 User Experience
 
 - Modern Responsive Design
 - Tailwind CSS
@@ -129,9 +129,27 @@ Built with React, Node.js, Express, MongoDB Atlas, JWT Authentication, and Upsta
 
 ---
 
+# 🏗 Architecture
+
+Client (React)
+
+↓
+
+REST API (Express.js)
+
+↓
+
+MongoDB Atlas
+
+↓
+
+Upstash Redis (Rate Limiting)
+
+---
+
 # 📂 Project Structure
 
-```
+```text
 ThinkBoard
 │
 ├── backend
@@ -143,33 +161,70 @@ ThinkBoard
 │   │   ├── routes
 │   │   ├── utils
 │   │   └── server.js
+│   ├── package.json
+│   └── package-lock.json
 │
-└── frontend
-    ├── src
-    │   ├── components
-    │   ├── context
-    │   ├── lib
-    │   ├── pages
-    │   └── utils
+├── frontend
+│   ├── src
+│   │   ├── assets
+│   │   ├── components
+│   │   ├── context
+│   │   ├── lib
+│   │   ├── pages
+│   │   ├── utils
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   ├── vite.config.js
+│   └── package-lock.json
+│
+├── screenShots
+│   ├── dashboard.png
+│   ├── login.png
+│   └── signup.png
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
 ---
+
 
 # ⚙️ Installation
 
-## Clone Repository
+## 1️⃣ Clone the Repository
 
 ```bash
 git clone https://github.com/Kaushiki-Kesarwani/Notes-taking-app.git
+
+cd Notes-taking-app
 ```
 
 ---
 
-## Backend
+## 2️⃣ Backend Setup
 
 ```bash
 cd backend
+
 npm install
+
+cp .env.example .env
+
+npm run dev
+```
+
+---
+
+## 3️⃣ Frontend Setup
+
+```bash
+cd frontend
+
+npm install
+
 npm run dev
 ```
 
