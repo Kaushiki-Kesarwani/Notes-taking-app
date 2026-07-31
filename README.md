@@ -17,7 +17,7 @@ Built with React, Node.js, Express.js, MongoDB Atlas, Tailwind CSS, and Upstash 
 ## 🚀 Live Demo
 
 
-🌐 Frontend: https://notes-management-app-sdfw.vercel.app
+🌐 Frontend: https://notes-taking-app-sdfw.vercel.app
 
 🔗 Backend API: https://thinkboard-backend-jiup.onrender.com
 
