@@ -1,8 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://thinkboard-backend-jiup.onrender.com/api",
-  withCredentials: true, //withCredentials: true tells Axios to include cookies with requests.
+  baseURL: import.meta.env.VITE_API_URL,
+  withCredentials: true,
 });
 
-export default api; 
+export default api;
